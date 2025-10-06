@@ -1,5 +1,3 @@
-# JANUS
-An Active Security Platform for Robotic and IoT Networks, integrating Artificial Intelligence to monitor, detect, and respond to cybersecurity threats within Cyber-Physical Systems (CPS) environments
 # 🛡️ Project Janus
 
 ## Proactive Security Platform for Robot & IoT Networks
@@ -84,34 +82,34 @@ An Active Security Platform for Robotic and IoT Networks, integrating Artificial
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    Management Layer                          │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-│  │   Kibana     │  │  AI Engine   │  │   Alerting   │      │
-│  │  Dashboard   │  │  (ML Models) │  │   System     │      │
-│  └──────────────┘  └──────────────┘  └──────────────┘      │
+│                    Management Layer                         │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐       │
+│  │   Kibana     │  │  AI Engine   │  │   Alerting   │       │
+│  │  Dashboard   │  │  (ML Models) │  │   System     │       │
+│  └──────────────┘  └──────────────┘  └──────────────┘       │
 └─────────────────────────────────────────────────────────────┘
                             │
 ┌─────────────────────────────────────────────────────────────┐
-│                    Processing Layer                          │
+│                    Processing Layer                         │
 │  ┌──────────────────────────────────────────────────────┐   │
 │  │         ELK Stack (Elasticsearch + Logstash)         │   │
 │  └──────────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────────┘
                             │
 ┌─────────────────────────────────────────────────────────────┐
-│                    Network Layer                             │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-│  │   VLAN 10    │  │   VLAN 20    │  │   VLAN 30    │      │
-│  │  IoT Devices │  │    Robots    │  │   Servers    │      │
-│  └──────────────┘  └──────────────┘  └──────────────┘      │
+│                    Network Layer                            │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐       │
+│  │   VLAN 10    │  │   VLAN 20    │  │   VLAN 30    │       │
+│  │  IoT Devices │  │    Robots    │  │   Servers    │       │
+│  └──────────────┘  └──────────────┘  └──────────────┘       │
 └─────────────────────────────────────────────────────────────┘
                             │
 ┌─────────────────────────────────────────────────────────────┐
-│                    Physical Layer                            │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-│  │   ESP32      │  │  Raspberry   │  │   Ubuntu     │      │
-│  │   Sensors    │  │   Pi Robots  │  │   Server     │      │
-│  └──────────────┘  └──────────────┘  └──────────────┘      │
+│                    Physical Layer                           │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐       │
+│  │   ESP32      │  │  Raspberry   │  │   Ubuntu     │       │
+│  │   Sensors    │  │   Pi Robots  │  │   Server     │       │
+│  └──────────────┘  └──────────────┘  └──────────────┘       │
 └─────────────────────────────────────────────────────────────┘
 ```
 

@@ -250,23 +250,23 @@ python src/alerting/telegram_alerter.py --test
 ## 🗺️ Development Roadmap
 
 ### ✅ Phase 1: Planning & Architecture (Q1)
-- [x] Project planning and documentation
-- [x] System architecture design
-- [x] Technology stack selection
+- [ ] Project planning and documentation
+- [ ] System architecture design
+- [ ] Technology stack selection
 
 ### ✅ Phase 2: Lab Environment Setup (Q2)
-- [x] Network infrastructure deployment
-- [x] IoT device installation and configuration
-- [x] Basic data flow establishment
+- [ ] Network infrastructure deployment
+- [ ] IoT device installation and configuration
+- [ ] Basic data flow establishment
 
 ### ✅ Phase 3: SIEM Implementation (Q3)
-- [x] ELK Stack deployment
-- [x] Log collection pipeline
-- [x] Kibana dashboards creation
+- [ ] ELK Stack deployment
+- [ ] Log collection pipeline
+- [ ] Kibana dashboards creation
 
 ### 🔄 Phase 4: AI Integration (Q4) - In Progress
-- [x] Baseline data collection
-- [x] ML model development (v1.0)
+- [ ] Baseline data collection
+- [ ] ML model development (v1.0)
 - [ ] Real-time anomaly detection
 - [ ] Automated alerting system
 

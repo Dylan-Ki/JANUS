@@ -1,0 +1,99 @@
+📁 project-janus-full-spectrum/
+│
+├── 📁 documentation/
+│   ├── architecture.puml
+│   ├── janus_attack_playbook.md      # (Từ EPIC 3)
+│   └── project_janus_main.docx
+│
+├── 📁 firmware/                     # (Mã nguồn cho phần cứng - viết bằng Rust)
+│   │
+│   ├── 📁 rf-sentry-sensor-rs/      # (Module RF-Sentry WIDS)
+│   │   ├── Cargo.toml
+│   │   └── 📁 src/
+│   │       ├── main.rs               # Lõi Rust: Đặt Wi-Fi ở chế độ promiscuous, phân tích 802.11
+│   │       └── mqtt_client.rs        # Gửi cảnh báo JSON (với RSSI)
+│   │
+│   └── 📁 janus-iot-device-rs/      # (Module "Nạn nhân" Janus)
+│       ├── Cargo.toml
+│       └── 📁 src/
+│           └── main.rs               # Lõi Rust: Gửi telemetry Cánh tay Robot/Cảm biến
+│
+├── 📁 server-infra/                 # (Chạy trên Proxmox VM/Docker)
+│   │
+│   ├── docker-compose.yml          # File khởi chạy toàn bộ backend (ELK, Ingester, VeriModel)
+│   │
+│   ├── 📁 elastic-stack/
+│   │   ├── elasticsearch.yml       # Cấu hình Elasticsearch
+│   │   └── kibana.yml              # Cấu hình Kibana
+│   │
+│   ├── 📁 janus-ingester-go/        # (Dịch vụ Go thay thế Logstash)
+│   │   ├── go.mod
+│   │   ├── main.go                 # Lõi Go: Subscribe MQTT, nhận Syslog -> Đẩy vào Elastic
+│   │   └── Dockerfile
+│   │
+│   └── 📁 verimodel-gateway/        # (Dịch vụ VeriModel - Tối ưu)
+│       ├── 📁 api/ (Go)
+│       │   ├── go.mod
+│       │   ├── main.go             # API Server (Go) nhận file upload
+│       │   └── Dockerfile
+│       └── 📁 scanner-core-rs/ (Rust) # (Lõi quét an toàn bộ nhớ)
+│           ├── Cargo.toml
+│           └── 📁 src/
+│               ├── lib.rs            # Lõi Rust (FFI) cho Quét Tĩnh/Động
+│               └── rules/
+│                   └── pickle.yar  #
+│
+└── 📁 ai-engine/ (Python + Rust)
+    ├── train_model.ipynb           # (EPIC 2/3) Huấn luyện AI (Python)
+    ├── requirements.txt            # (pandas, scikit-learn)
+    └── 📁 data_preprocessor_rs/     # (Module Rust tối ưu tiền xử lý dữ liệu)
+        ├── Cargo.toml
+        └── 📁 src/
+            └── lib.rs              # (Tối ưu CPU-bound cho Python)
+
+4.2. Luồng Hoạt động (Workflow) Tấn công Đa tầng
+
+[================ LỚP 1: TÁC NHÂN (RED TEAM) =================]
+     	   (1. Tấn công De-auth)                      (2. Upload mô hình AI độc hại)
+          │ (Sóng Wi-Fi 802.11)                      │ (HTTP POST Request)
+          │                                          │
+          ▼                                          ▼
+[================ LỚP 2: THU THẬP (CẢM BIẾN & GATEWAY) ===============]
+
+ ┌─────────────────────┐                   ┌──────────────────────┐
+ │ Cảm biến RF-Sentry  │                   │ VeriModel Gateway    │
+ │ (Firmware RUST)     │                   │ (API GO, Lõi RUST)   │
+ └─────────────────────┘                   └──────────────────────┘
+          │ (3. Phát hiện De-auth)                 │ (4. Quét Tĩnh/Động)
+          │ (Gửi JSON qua MQTT)                    │ (Phát hiện os.system)
+          │                                        │
+          │                                        │ (5. CHẶN (BLOCK) triển khai)
+          │                                        │ (Gửi Báo cáo JSON qua HTTP/Log)
+          └───────────────┬────────────────────────┘
+                          │ (Cả 2 cảnh báo được thu thập)
+                          │
+                          ▼
+[================ LỚP 3: XỬ LÝ & LƯU TRỮ (JANUS BACKEND) ==============]
+
+ ┌─────────────────────┐                   ┌──────────────────────┐
+ │ JANUS INGESTER (GO) │──(Parsed JSON)──>│    ELASTICSEARCH      │
+ │ (Thay thế Logstash) │                   │ (Cơ sở dữ liệu SIEM) │
+ └─────────────────────┘                   └──────────────────────┘
+           ^                                     │
+           │ (Subscribes MQTT)                   │ (Data Source)
+           │                                     │
+ ┌─────────────────────┐                         │
+ │ MQTT Broker         │                         │
+ │ (Mosquitto)         │                         │
+ └─────────────────────┘                         ▼
+[================ LỚP 4: PHÂN TÍCH (PURPLE TEAM UI) ===============]
+
+             ┌───────────────────────────────────────────┐
+             │ KIBANA DASHBOARD (Purple Team)            │
+             │                                           │
+             │ 🚨 CẢNH BÁO 1 (Từ RF-Sentry):             │
+             │    "Phát hiện tấn công Wi-Fi De-auth."    │
+             │ 🚨 CẢNH BÁO 2 (Từ VeriModel):             │
+             │    "Đã CHẶN mô hình AI độc hại."          │
+             │                                           │
+             └───────────────────────────────────────────┘
